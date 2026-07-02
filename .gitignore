@@ -6,6 +6,8 @@ node_modules/
 dist/
 output/
 assets/openai/images/
+assets/openai/index.json
+assets/elevenlabs/voices.json
 
 .DS_Store
 npm-debug.log*

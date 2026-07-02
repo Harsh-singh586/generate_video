@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "cache:smoke": "tsx src/cli/cache-smoke.ts",
     "plan": "tsx src/cli/generate-plan.ts",
     "typecheck": "tsc --noEmit"
   },

@@ -53,7 +53,7 @@ User prompt
 | EPIC-007 | Local CLI MVP | Backlog | Run the full pipeline from a command |
 | EPIC-008 | Local UI | Backlog | Add local prompt UI, progress tracking, preview, and downloads without login |
 | EPIC-009 | Quality and Safety | Backlog | Add retries, validation, moderation handling, and cost controls |
-| EPIC-010 | Asset Cache and Reuse | Backlog | Store generated OpenAI assets and reuse them wherever possible to reduce API cost |
+| EPIC-010 | Asset Cache and Reuse | In Progress | Store generated OpenAI assets and reuse them wherever possible to reduce API cost |
 
 ## Sprint 1: Local End-to-End Prototype
 
@@ -75,7 +75,7 @@ Generate one complete vertical MP4 locally from a text prompt.
 | VID-008 | Render MP4 from generated assets | Backlog | P0 | Unassigned |
 | VID-009 | Save job output folder | Backlog | P1 | Unassigned |
 | VID-010 | Add basic error handling and logs | Backlog | P1 | Unassigned |
-| VID-018 | Add generated asset cache | Backlog | P0 | Unassigned |
+| VID-018 | Add generated asset cache | Done | P0 | Codex |
 | VID-019 | Reuse cached scene images before API calls | Backlog | P0 | Unassigned |
 | VID-021 | Add ElevenLabs voice catalog and selection | Backlog | P0 | Unassigned |
 
@@ -187,7 +187,7 @@ Notes:
 
 #### VID-004: Generate structured plan with OpenAI
 
-Status: Backlog  
+Status: Done  
 Priority: P0
 
 Description:
@@ -532,6 +532,14 @@ Acceptance Criteria:
 - Asset metadata is searchable by prompt hash, tags, style, size, and quality
 - Job folders can reference cached assets without losing reproducibility
 - Cache files are not deleted when a job folder is removed
+
+Notes:
+
+- Added local asset cache utilities in `src/lib/asset-cache.ts`
+- Added exact prompt/settings hash lookup
+- Added image metadata index at `assets/openai/index.json`
+- Added cache smoke test command: `npm run cache:smoke`
+- Generated cache files are ignored by Git
 
 #### VID-019: Reuse cached scene images before API calls
 
